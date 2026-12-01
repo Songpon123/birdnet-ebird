@@ -8,7 +8,7 @@ Clips you confirm are gathered in a **Ready** folder, sorted by eBird checklist 
 
 Every picture in this manual was taken from the real app running on **sample data**: 6 minutes of audio from a Zoom recorder
 and a made-up checklist called *Demo Wetland Park* (S123456781) placed in central Wuhan.
-Your screen will show your own data. All technical details are in [README.md](README.md) (in Thai).
+Your screen will show your own data. A technical overview is in [README.md](README.md); the full technical reference is [README.th.md](README.th.md) (in Thai).
 
 ---
 
@@ -62,7 +62,7 @@ Your screen will show your own data. All technical details are in [README.md](RE
    (details are in `README-Windows.txt` inside the zip)
 
 **Code from GitHub**: the repository holds only the code, without Python, ffmpeg or the BirdNET models.
-Unless you are developing the app, use the zip release. Developers: see section 12 of the README.
+Unless you are developing the app, use the zip release. Developers: see Development in [README.md](README.md).
 
 ### 1.3 API keys (optional, but they help a lot)
 

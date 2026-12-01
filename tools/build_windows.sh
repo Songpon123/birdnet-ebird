@@ -87,7 +87,7 @@ else
 fi
 cp "$program/tools/windows/BirdNET eBird.bat" "$program/tools/windows/Create desktop shortcut.bat" "$stage/"
 cp "$program/tools/windows/create_shortcut.ps1" "$stage/tools/"
-cp "$program/tools/windows/README-Windows.txt" "$program/README.md" "$stage/"
+cp "$program/tools/windows/README-Windows.txt" "$program/README.md" "$program/README.th.md" "$stage/"
 cp -R "$program/LICENSES" "$program/MODEL_CREDITS.txt" "$stage/"          # สัญญาอนุญาตของโมเดล BirdNET
 cp "$program/คู่มือการใช้.md" "$program/MANUAL.md" "$stage/" && cp -R "$program/docs" "$stage/"   # คู่มือไทย/อังกฤษ + ภาพหน้าจอ
 for manual_pdf in "คู่มือการใช้.pdf" "MANUAL.pdf"; do                    # สร้างด้วย tools/build_manual_pdf.py

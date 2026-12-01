@@ -2,7 +2,7 @@
   BirdNET -> eBird clipper (macOS)     อ่านก่อนใช้ / READ ME FIRST
 ============================================================
 คู่มือทีละขั้นพร้อมภาพ: คู่มือการใช้.md / Step-by-step manual with pictures (English): MANUAL.md
-รายละเอียดทั้งระบบ / Full documentation: README.md
+รายละเอียดทั้งระบบ: README.th.md / Overview in English: README.md
 
 ------------------------------------------------------------
 ภาษาไทย
@@ -36,7 +36,7 @@
     CHANNEL 0 = ซ้าย, 1 = ขวา; คลิปเข้า Pending เสมอ ชื่อเดิมใน CSV เป็นคำใบ้
   - Settings > Analysis presets…: บันทึก/เรียกชุดตั้งค่าและ Export/Import JSON
     ไม่เก็บ API key/วันเวลา/ไฟล์/Force redo เลือกเก็บพิกัดสถานที่ได้
-  - รายละเอียดและข้อจำกัดอยู่ใน README.md หัวข้อ Listening tools, Sound events
+  - รายละเอียดและข้อจำกัดอยู่ใน README.th.md หัวข้อ Listening tools, Sound events
 
 เครื่องมือเพิ่ม 2026-10-24
   - Second look (Settings, เปิดเป็นค่าเริ่มต้น): เสียงที่ BirdNET ให้ 0.2 ถึง min_conf และควรพบที่นี่
