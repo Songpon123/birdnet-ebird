@@ -4,7 +4,7 @@
 eBird / Macaulay Library แล้วให้คนฟังตรวจทีละคลิปก่อนคัดลอกคลิปที่ยืนยันแล้วไปโฟลเดอร์ `Ready/`
 ทุกผลจาก AI เป็น "ตัวเลือกให้ตรวจ" ไม่ใช่การยืนยันชนิด
 
-**English:** a step-by-step user manual with screenshots is in [MANUAL.md](MANUAL.md) ([PDF](https://github.com/Songpon123/birdnet-ebird/releases/latest/download/BirdNET-eBird-manual-en.pdf)). Downloads are on the [Releases page](https://github.com/Songpon123/birdnet-ebird/releases/latest).
+**English:** overview in [README.md](README.md); a step-by-step user manual with screenshots is in [MANUAL.md](MANUAL.md) ([PDF](https://github.com/Songpon123/birdnet-ebird/releases/latest/download/BirdNET-eBird-manual-en.pdf)). Downloads are on the [Releases page](https://github.com/Songpon123/birdnet-ebird/releases/latest).
 
 ## ดาวน์โหลดและคู่มือ
 
@@ -1167,7 +1167,8 @@ BirdNET-eBird-mac/
 ├── accuracy_cases/            บันทึกกรณีศึกษาความแม่นยำ (ไม่ต้องแจกจ่าย)
 ├── อ่านก่อนใช้.txt             คู่มือเริ่มต้น (ไทย/อังกฤษ)
 ├── README-H4essential-BirdNET.md  เดินอัดต่อเนื่อง, MARK, เวลา/GPS และ XY + NTG5
-└── README.md                  เอกสารนี้
+├── README.th.md               เอกสารนี้ (รายละเอียดเชิงเทคนิคทั้งหมด ภาษาไทย)
+└── README.md                  ภาพรวมภาษาอังกฤษ (หน้าแรกบน GitHub)
 ```
 
 GUI ไม่โหลดโมเดลเอง: การวิเคราะห์, รวมคลิป, spectrogram, Second opinion รันเป็น process แยก
