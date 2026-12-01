@@ -1,7 +1,7 @@
 ﻿============================================================
   BirdNET -> eBird clipper  (Windows)    อ่านก่อนใช้ / READ ME FIRST
 ============================================================
-คู่มือทีละขั้นพร้อมภาพ / Step-by-step manual with pictures: คู่มือการใช้.pdf
+คู่มือทีละขั้นพร้อมภาพ: คู่มือการใช้.pdf / Step-by-step manual with pictures (English): MANUAL.pdf
 รายละเอียดทั้งระบบ / Full documentation: README.md
 
 ------------------------------------------------------------

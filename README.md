@@ -4,12 +4,15 @@
 eBird / Macaulay Library แล้วให้คนฟังตรวจทีละคลิปก่อนคัดลอกคลิปที่ยืนยันแล้วไปโฟลเดอร์ `Ready/`
 ทุกผลจาก AI เป็น "ตัวเลือกให้ตรวจ" ไม่ใช่การยืนยันชนิด
 
+**English:** a step-by-step user manual with screenshots is in [MANUAL.md](MANUAL.md) ([PDF](https://github.com/Songpon123/birdnet-ebird/releases/latest/download/BirdNET-eBird-manual-en.pdf)). Downloads are on the [Releases page](https://github.com/Songpon123/birdnet-ebird/releases/latest).
+
 ## ดาวน์โหลดและคู่มือ
 
 | | |
 |---|---|
 | **โปรแกรม** | [หน้า Releases](https://github.com/Songpon123/birdnet-ebird/releases/latest) — แตก zip แล้วเปิดได้เลย มี Python, ffmpeg และโมเดล BirdNET ในตัว ไม่ต้องติดตั้งอะไรเพิ่ม<br>• `BirdNET-eBird-mac-arm64-….zip` — Mac ชิป Apple Silicon (M1 ขึ้นไป), macOS Sequoia 15.2 ขึ้นไป<br>• `BirdNET-eBird-win64-….zip` — Windows 10/11 64-bit (รุ่นทดลอง) |
 | **คู่มือการใช้** | **[อ่านบนเว็บ](คู่มือการใช้.md)** · **[ดาวน์โหลด PDF](https://github.com/Songpon123/birdnet-ebird/releases/latest/download/BirdNET-eBird-manual-th.pdf)** — ทีละขั้นตามลำดับงานจริง พร้อมภาพหน้าจอ 24 ภาพ (อยู่ในไฟล์ zip ด้วย) |
+| **User manual (English)** | **[Read online](MANUAL.md)** · **[Download PDF](https://github.com/Songpon123/birdnet-ebird/releases/latest/download/BirdNET-eBird-manual-en.pdf)** — the same step-by-step manual in English |
 
 ![แท็บ Review clips: ฟังคลิป ดูภาพเสียง และตัดสินทีละคลิป](docs/images/review-clip.png)
 
@@ -1187,7 +1190,7 @@ PATH="$PWD:$PATH" ./python/bin/python3.12 -m unittest discover -s tests       # 
 tools/build_ffmpeg.sh                                                          # สร้าง ffmpeg ใหม่
 tools/build_windows.sh                                                         # สร้างรุ่น Windows
 ./python/bin/python3.12 -I tools/build_country_checklists.py                   # สร้างข้อมูล checklist ใหม่
-python3 tools/build_manual_pdf.py                                              # สร้าง คู่มือการใช้.pdf ใหม่ (ใช้ Google Chrome)
+python3 tools/build_manual_pdf.py                                              # สร้าง คู่มือการใช้.pdf และ MANUAL.pdf ใหม่ (ใช้ Google Chrome)
 ```
 - อัปเดต checklist (Scythebill ออกรุ่นใหม่ / eBird เปลี่ยนระบบชื่อ): แก้ `SCYTHEBILL_COMMIT` และ sha256
   ใน `tools/build_country_checklists.py` แล้วรัน — ถ้าระบบชื่อเปลี่ยนปี (เช่น 2026) ต้องเปลี่ยนชื่อไฟล์

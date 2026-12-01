@@ -1,6 +1,9 @@
-"""สร้าง คู่มือการใช้.pdf จาก คู่มือการใช้.md (+ ภาพใน docs/images) ด้วย Google Chrome แบบ headless
+"""สร้างคู่มือ PDF จาก Markdown (+ ภาพใน docs/images) ด้วย Google Chrome แบบ headless
+  ไทย:    คู่มือการใช้.md -> คู่มือการใช้.pdf      (ขึ้น Release เป็น BirdNET-eBird-manual-th.pdf)
+  อังกฤษ: MANUAL.md       -> MANUAL.pdf             (ขึ้น Release เป็น BirdNET-eBird-manual-en.pdf)
 
-ใช้:  python3 tools/build_manual_pdf.py            -> คู่มือการใช้.pdf ข้างไฟล์ .md
+ใช้:  python3 tools/build_manual_pdf.py            -> ทั้งสองภาษา
+      python3 tools/build_manual_pdf.py th|en      -> ภาษาเดียว
 แปลง Markdown เฉพาะรูปแบบที่คู่มือใช้ (หัวข้อ ตาราง รายการซ้อน โค้ด ภาพ ข้อความเน้น) ไม่ต้องติดตั้งอะไรเพิ่ม
 ลิงก์ไปไฟล์อื่นใน repo ชี้ไปที่ GitHub แทน path ในเครื่อง (PDF ส่งต่อได้โดยไม่มีชื่อผู้ใช้ติดไป)"""
 import html
@@ -13,9 +16,21 @@ import subprocess
 import tempfile
 
 BASE = Path(__file__).resolve().parent.parent
-SRC = BASE / "คู่มือการใช้.md"
-PDF = BASE / "คู่มือการใช้.pdf"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+LANGS = {
+    "th": {"src": "คู่มือการใช้.md", "pdf": "คู่มือการใช้.pdf", "toc": "สารบัญ",
+           "header": "คู่มือการใช้ BirdNET → eBird clipper",
+           "cover": "คู่มือการใช้<br>BirdNET → eBird clipper",
+           "sub": "ตัดเสียงนกจากไฟล์ภาคสนามด้วย BirdNET ฟังตรวจทีละคลิป แล้วเตรียมอัปโหลดขึ้น eBird / Macaulay Library",
+           "meta": "macOS / Windows · ฉบับพฤศจิกายน 2026 · ภาพหน้าจอจากข้อมูลตัวอย่าง",
+           "font": "'Sukhumvit Set', 'Thonburi', -apple-system, sans-serif"},
+    "en": {"src": "MANUAL.md", "pdf": "MANUAL.pdf", "toc": "Contents",
+           "header": "BirdNET → eBird clipper · User manual",
+           "cover": "User manual<br>BirdNET → eBird clipper",
+           "sub": "Cut bird sounds from long field recordings with BirdNET, review them clip by clip, and get them ready for eBird / Macaulay Library",
+           "meta": "macOS / Windows · December 2026 edition · screenshots use sample data",
+           "font": "-apple-system, 'Helvetica Neue', 'Sukhumvit Set', sans-serif"},
+}
 
 
 def slug(text):
@@ -78,7 +93,7 @@ def lists(lines):
     return "\n".join(out)
 
 
-def convert(md):
+def convert(md, toc):
     lines = md.split("\n")
     out, i, first_h1 = [], 0, True
     while i < len(lines):
@@ -97,7 +112,7 @@ def convert(md):
                 first_h1 = False
                 i += 1
                 continue                         # หน้าปกมีชื่อแล้ว
-            out.append(f'<h{level} id="{slug(text)}"' + (' class="toc"' if text == 'สารบัญ' else '') + f'>{inline(text)}</h{level}>')
+            out.append(f'<h{level} id="{slug(text)}"' + (' class="toc"' if text == toc else '') + f'>{inline(text)}</h{level}>')
             i += 1
             continue
         if line.strip() == "---":
@@ -144,11 +159,11 @@ def convert(md):
 
 CSS = """
 @page { size: A4; margin: 17mm 15mm 18mm 15mm;
-  @top-right { content: "คู่มือการใช้ BirdNET → eBird clipper"; font: 8.5pt 'Sukhumvit Set', sans-serif; color: #8a8f98; }
-  @bottom-center { content: counter(page) " / " counter(pages); font: 9pt 'Sukhumvit Set', sans-serif; color: #8a8f98; } }
+  @top-right { content: "__HEADER__"; font: 8.5pt __FONT__; color: #8a8f98; }
+  @bottom-center { content: counter(page) " / " counter(pages); font: 9pt __FONT__; color: #8a8f98; } }
 @page :first { @top-right { content: none; } @bottom-center { content: none; } }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font-family: 'Sukhumvit Set', 'Thonburi', -apple-system, sans-serif; font-size: 10.5pt; line-height: 1.62; color: #1d2128; }
+body { font-family: __FONT__; font-size: 10.5pt; line-height: 1.62; color: #1d2128; }
 .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
 .cover img { width: 30mm; margin-bottom: 10mm; }
 .cover h1 { font-size: 30pt; line-height: 1.25; margin: 0 0 6mm; color: #12151c; border: 0; }
@@ -179,9 +194,11 @@ h2.toc { page-break-before: avoid; margin-top: 8mm; }
 """
 
 
-def main():
-    md = SRC.read_text(encoding="utf-8")
-    body = convert(md)
+def build(lang):
+    conf = LANGS[lang]
+    pdf = BASE / conf["pdf"]
+    md = (BASE / conf["src"]).read_text(encoding="utf-8")
+    body = convert(md, conf["toc"])
     import itertools
     numbers = itertools.count(1)
     short = {old_id: f"s{next(numbers)}" for old_id in re.findall(r'<h[1-4] id="([^"]+)"', body)}
@@ -189,19 +206,21 @@ def main():
                   if m.group(2) in short else m.group(0), body)
     icon = (BASE / "app/assets/app_icon.png").as_uri()
     cover = f"""<section class="cover"><img src="{icon}" alt="">
-<h1>คู่มือการใช้<br>BirdNET → eBird clipper</h1>
-<div class="sub">ตัดเสียงนกจากไฟล์ภาคสนามด้วย BirdNET ฟังตรวจทีละคลิป แล้วเตรียมอัปโหลดขึ้น eBird / Macaulay Library</div>
-<div class="meta">macOS / Windows · ฉบับพฤศจิกายน 2026 · ภาพหน้าจอจากข้อมูลตัวอย่าง</div></section>"""
+<h1>{conf["cover"]}</h1>
+<div class="sub">{conf["sub"]}</div>
+<div class="meta">{conf["meta"]}</div></section>"""
+    css = CSS.replace("__HEADER__", conf["header"]).replace("__FONT__", conf["font"])
     work = Path(tempfile.mkdtemp(prefix="manual-pdf-"))
     page = work / "manual.html"
-    page.write_text(f"""<!doctype html><html lang="th"><head><meta charset="utf-8"><title>คู่มือการใช้ BirdNET → eBird clipper</title>
-<style>{CSS}</style></head><body>{cover}
+    page.write_text(f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{conf["header"]}</title>
+<style>{css}</style></head><body>{cover}
 {body}</body></html>""", encoding="utf-8")
     subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                     f"--user-data-dir={work / 'profile'}", "--no-pdf-header-footer", "--allow-file-access-from-files",
-                    "--virtual-time-budget=10000", f"--print-to-pdf={PDF}", page.as_uri()],
+                    "--virtual-time-budget=10000", f"--print-to-pdf={pdf}", page.as_uri()],
                    check=True, capture_output=True, timeout=300)
-    print(f"{PDF} ({PDF.stat().st_size / 1e6:.1f} MB)")
+    print(f"{pdf} ({pdf.stat().st_size / 1e6:.1f} MB)")
 
 
-main()
+for lang in sys.argv[1:] or LANGS:
+    build(lang)
